@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "hologlasses",
+  "version": "1.0.0",
+  "name": "Holo Glasses",
+  "description": "Smart glasses with a floating screen: apps, camera, browser, messages and calls.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.hologlasses.HoloGlasses"] },
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "1.21.11", "fabric-api": "*", "java": ">=21" },
+  "recommends": { "voicechat": "*", "mcef-modern": "*" }
+}

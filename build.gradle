@@ -1,0 +1,29 @@
+plugins {
+    id 'fabric-loom' version '1.15-SNAPSHOT'
+}
+version = '1.0.0'
+group = 'dev.hologlasses'
+base { archivesName = 'hologlasses' }
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.3+1.21.11'
+    // browser only; optional in game
+    modCompileOnly 'maven.modrinth:mcef-modern:0.3.3+mc1.21.11.jcef146.0.10'
+    compileOnly 'me.friwi:jcefmaven:146.0.10'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
